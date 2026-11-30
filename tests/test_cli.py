@@ -177,6 +177,7 @@ class MainSmokeTests(unittest.TestCase):
             "pybonsai.app.radio.stop_radio", return_value="Warning: Station unavailable"
         ), patch("pybonsai.app.run_leaves_falling", side_effect=KeyboardInterrupt):
             self.assertEqual(main(["-R", "2"], stdout=stdout, stderr=stderr), 0)
+        self.assertIn("Bye, have a good time!\n", stdout.getvalue())
         self.assertIn("Station unavailable", stderr.getvalue())
 
     def test_missing_radio_dependency_stays_visible_during_animation(self):

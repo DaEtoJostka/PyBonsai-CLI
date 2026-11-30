@@ -40,7 +40,7 @@ def run(config: AppConfig, stdout=None, stderr=None):
             result = run_single_tree(window, runtime)
     except KeyboardInterrupt:
         window.reset_cursor()
-        stdout_output.write_line("Stopped by user")
+        stdout_output.write_line("Bye, have a good time!")
     finally:
         warning = radio.stop_radio() or start_warning
         stdout_output.show_cursor()
